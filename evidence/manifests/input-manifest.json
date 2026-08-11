@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "purpose": "local provenance for supplied VeriMark investigation inputs",
+  "redistribution": "Do not redistribute proprietary binaries, raw captures, or device-specific logs.",
+  "artifact_count": 33,
+  "artifacts": [
+    {
+      "path": "VeriMarkDriver/KensingtonFingerprintApplication.exe",
+      "size": 8281368,
+      "sha256": "d0c65d844f051a0895234b26144b39e9594b4e396fd9f5c8da95ee9c753402fb",
+      "provenance": "supplied Windows driver package",
+      "redistribution": "proprietary; local only"
+    },
+    {
+      "path": "VeriMarkDriver/KensingtonFingerprintApplication.lnk",
+      "size": 1741,
+      "sha256": "faa06fc48284ba6680c6bc95310f75370a2c1e5b5b75e3e8943a8778c502b41c",
+      "provenance": "supplied Windows driver package",
+      "redistribution": "proprietary; local only"
+    },
+    {
+      "path": "VeriMarkDriver/SynaCP132.dll",
+      "size": 449816,
+      "sha256": "f133a280f301586915d702068ed983596326e65958aec651ba0d664953f2aff1",
+      "provenance": "supplied Windows driver package",
+      "redistribution": "proprietary; local only"
+    },
+    {
+      "path": "VeriMarkDriver/WBFResetService132.exe",
+      "size": 1123608,
+      "sha256": "97a9d5fed55ea3627ff13d0247befcbf5c6f742f18ff03f87ee6b0f77dd948e4",
+      "provenance": "supplied Windows driver package",
+      "redistribution": "proprietary; local only"
+    },
+    {
+      "path": "VeriMarkDriver/WudfUpdate_01011.dll",
+      "size": 2365232,
+      "sha256": "30db0f6a6d7c225b3b06655f59d404dafd9957a51ba921157135f72baaa78d3e",
+      "provenance": "supplied Windows driver package",
+      "redistribution": "Microsoft component; local evidence only"
+    },
+    {
+      "path": "VeriMarkDriver/synaFpAdapter132.dll",
+      "size": 189224,
+      "sha256": "824576239bce6b1bfb55350050f2f4ee4d531c4f93018ad6d2635f77acbfc43f",
+      "provenance": "supplied Windows driver package",
+      "redistribution": "proprietary; local only"
+    },
+    {
+      "path": "VeriMarkDriver/synaFpCoInstaller132.dll",
+      "size": 383256,
+      "sha256": "abb2e12c6bcd431e19b3e3f056cce589dc703155518aa55babe61f4453067140",
+      "provenance": "supplied Windows driver package",
+      "redistribution": "proprietary; local only"
+    },
+    {
+      "path": "VeriMarkDriver/synaUMDF.cat",
+      "size": 14362,
+      "sha256": "caeb399dede777eb5cefea8fabd016fac0089d32dee4b8d6411f7c9684ae36fa",
+      "provenance": "supplied Windows driver package",
+      "redistribution": "signed package metadata; local only"
+    },
+    {
+      "path": "VeriMarkDriver/synaWudfBioUsb132.dll",
+      "size": 1399576,
+      "sha256": "df04c9dc8428d581f15d749985410d62b085401d8f195950f0045cfbb526c6c2",
+      "provenance": "supplied Windows driver package",
+      "redistribution": "proprietary; local only"
+    },
+    {
+      "path": "VeriMarkDriver/synawudfbiousb.inf",
+      "size": 14567,
+      "sha256": "25160d2c499e4daec6230f0215dd0f559d8419c349140634b22d968d58a70f5f",
+      "provenance": "supplied Windows driver package",
+      "redistribution": "configuration evidence; local only"
+    },
+    {
+      "path": "windows_terminal_output.log",
+      "size": 9147,
+      "sha256": "704d0bf90b46c51dc206549d488d5f6af22b42b7fac191bfba9d9df3b19b6cfa",
+      "provenance": "supplied investigation terminal log",
+      "redistribution": "private evidence; redact before sharing"
+    },
+    {
+      "path": "captures/verimark-047d-00f2.pcap.gz",
+      "size": 10493,
+      "sha256": "c218e7825f288905509dba2f7cf98e29424d08baf785543a7dc8a3a8e9dd4ef2",
+      "provenance": "supplied issue attachment; failed Linux experiment",
+      "redistribution": "raw capture; private and ignored"
+    },
+    {
+      "path": "captures/verimark-init.pcapng",
+      "size": 127072,
+      "sha256": "9b8238593f4f530608760d53e91c9361ac195974bc7feb5df16798ec04cc6f18",
+      "provenance": "user-provided USBPcap Windows initialization capture",
+      "redistribution": "raw capture; private and ignored"
+    },
+    {
+      "path": "captures/verimark-match.pcapng",
+      "size": 184716,
+      "sha256": "efd4c5d3b9085c371d9e1f7a73cd51270e642b5e88f2e9662d2e4e42f4cfe6a7",
+      "provenance": "user-provided USBPcap Windows verification capture; enrolled-finger result reported as match",
+      "redistribution": "raw capture; private and ignored"
+    },
+    {
+      "path": "captures/verimark-nomatch.pcapng",
+      "size": 153040,
+      "sha256": "d5c0c06da8616185a680b112d0657b865d24e319e055b58aebd73711e96650af",
+      "provenance": "user-provided USBPcap Windows verification capture; deliberate non-match result reported",
+      "redistribution": "raw capture; private and ignored"
+    },
+    {
+      "path": "captures/verimark-linux-first-status.pcap",
+      "size": 1061342,
+      "sha256": "f4c64a313d68d5441fd8807d82e38ce49ad984cc325817727ec2c1964c8b2927",
+      "provenance": "approved one-shot Linux read-only c0/14 status query captured with usbmon",
+      "redistribution": "raw capture; private and ignored"
+    },
+    {
+      "path": "captures/verimark-linux-pairing.pcap",
+      "size": 467823,
+      "sha256": "e44783883d5d894d1b3863576a56e0045e8a5299f7f03fbf308841c2985ebc8d",
+      "provenance": "approved one-shot Linux replacement pairing captured with usbmon; successful PAIR status reported",
+      "redistribution": "raw capture containing device-specific certificates; private and ignored"
+    },
+    {
+      "path": "captures/verimark-linux-tls-smoke.pcap",
+      "size": 502990,
+      "sha256": "98d21629d40dd4dc699572d0475e775a0cb5f421802304e5a19ae1fb81dd494d",
+      "provenance": "approved Linux Tudor TLS establish-and-close smoke test captured with usbmon; successful session reported",
+      "redistribution": "raw capture containing device-specific TLS traffic; private and ignored"
+    },
+    {
+      "path": "captures/verimark-linux-verify-match-attempt1.pcap",
+      "size": 472674,
+      "sha256": "2d6308e4eaa6d2a4bbdf30d1057dab2b9909645a051bf57bf243bc4312f70386",
+      "provenance": "approved Linux existing-template match attempt; capture and cleanup succeeded but optional image-metrics command returned status 0x0401 before identify",
+      "redistribution": "raw capture containing encrypted biometric traffic; private and ignored"
+    },
+    {
+      "path": "captures/verimark-linux-verify-match-attempt2.pcap",
+      "size": 221564,
+      "sha256": "3ea9ce39cd682597b1c050b0ffb856d27b859e6a2a1327ee40978faf4dee28bb",
+      "provenance": "approved Linux existing-template match attempt after removing unsupported image metrics; sensor identify completed and reported non-match",
+      "redistribution": "raw capture containing encrypted biometric traffic; private and ignored"
+    },
+    {
+      "path": "captures/verimark-linux-enrollment.pcap",
+      "size": 416371,
+      "sha256": "bece4fb8308bf223c7ae25553096533039623b2a9229c510a32cce1cf70a342e",
+      "provenance": "approved Linux test enrollment; seven accepted samples reached 100 percent and one template commit succeeded",
+      "redistribution": "raw capture containing encrypted biometric enrollment traffic; private and ignored"
+    },
+    {
+      "path": "captures/verimark-linux-verify-enrolled-match.pcap",
+      "size": 170587,
+      "sha256": "a7cfb4d6bcbfc41d46aa1d73c1ba3a90e826846b8020a972b7f584a98cc46e21",
+      "provenance": "approved Linux verification of the newly enrolled test finger; sensor identify reported match",
+      "redistribution": "raw capture containing encrypted biometric verification traffic; private and ignored"
+    },
+    {
+      "path": "captures/verimark-linux-verify-deliberate-nonmatch.pcap",
+      "size": 147402,
+      "sha256": "28335ba9837d76eb84b2b48d358b576f5e27b8e415b6063f6ce70d7787d5f367",
+      "provenance": "approved Linux deliberate verification using a different never-enrolled finger; sensor identify reported non-match",
+      "redistribution": "raw capture containing encrypted biometric verification traffic; private and ignored"
+    },
+    {
+      "path": "captures/verimark-linux-verify-cancel.pcap",
+      "size": 263663,
+      "sha256": "03aa61852a6d59d289f5d4a5adc20579926b6b925a53755a653667dd8c3065fb",
+      "provenance": "approved Linux verification cancellation while waiting for a fingerprint; bounded cleanup and authenticated TLS close completed",
+      "redistribution": "raw capture containing device-specific encrypted TLS traffic; private and ignored"
+    },
+    {
+      "path": "captures/verimark-linux-verify-cold-reconnect-match.pcap",
+      "size": 281971,
+      "sha256": "05b0d4636aa9e48844a68c816261c2437961026541cc8366413de70d0f106a73",
+      "provenance": "approved Linux enrolled-finger match after physical cold reconnect; saved pairing and sensor template persistence confirmed",
+      "redistribution": "raw capture containing encrypted biometric verification traffic; private and ignored"
+    },
+    {
+      "path": "captures/verimark-libfprint-list.pcap",
+      "size": 132379,
+      "sha256": "5b6ad8ebeb4470dd050ff65be0bfb38d74b57d20b47e551c39313b02a0c80125",
+      "provenance": "approved native libfprint open and device-storage enumeration; one stored print reported without identifiers or state changes",
+      "redistribution": "raw capture containing device-specific encrypted TLS traffic; private and ignored"
+    },
+    {
+      "path": "captures/verimark-libfprint-identify-match.pcap",
+      "size": 314141,
+      "sha256": "2d630493f4e3944ca7e29fcfc3db0ba3dd47d94c1cf5a9bb6daca5bc9273b75a",
+      "provenance": "approved native libfprint identification using the Linux-enrolled finger; sensor and libfprint reported match",
+      "redistribution": "raw capture containing encrypted biometric verification traffic; private and ignored"
+    },
+    {
+      "path": "captures/verimark-libfprint-identify-nonmatch.pcap",
+      "size": 183922,
+      "sha256": "51d607637e9dfb2df993ee615fab995559adb75711ad2f7d9314e6b83286b180",
+      "provenance": "approved native libfprint identification using a different never-enrolled finger; sensor and libfprint reported non-match",
+      "redistribution": "raw capture containing encrypted biometric verification traffic; private and ignored"
+    },
+    {
+      "path": "captures/verimark-libfprint-cancel-recover.pcap",
+      "size": 328359,
+      "sha256": "2eb09fd3084e36dad75fc6bb637160156af90000e90ef8c3f62f6b7005eedd7e",
+      "provenance": "approved native libfprint identification cancellation followed by a successful enrolled-finger match in the same open session",
+      "redistribution": "raw capture containing encrypted biometric verification traffic; private and ignored"
+    },
+    {
+      "path": "captures/verimark-libfprint-remove.pcap",
+      "size": 339027,
+      "sha256": "0c60a6c88f1614d6a5fae224487ca460974be80b4450373d92be8bd4977a418f",
+      "provenance": "approved native libfprint identification interrupted by physical USB removal; removal was observed and reported successfully",
+      "redistribution": "raw capture containing encrypted biometric verification traffic; private and ignored"
+    },
+    {
+      "path": "captures/verimark-libfprint-reconnect-match.pcap",
+      "size": 198371,
+      "sha256": "cb757b071d2e22acf5f536d1a49ad786304feb3bade288cf074bb010d80fde13",
+      "provenance": "approved native libfprint enrolled-finger match after physical USB removal and reconnect; pairing and template recovery confirmed",
+      "redistribution": "raw capture containing encrypted biometric verification traffic; private and ignored"
+    },
+    {
+      "path": "captures/verimark-libfprint-enroll.pcap",
+      "size": 435779,
+      "sha256": "36ec8c13687f33b3a6e176c5d12b3994eb929b8c3153fb37abcc0b61d5944023",
+      "provenance": "approved native libfprint right-little-finger enrollment; seven accepted samples committed one additional sensor template",
+      "redistribution": "raw capture containing encrypted biometric enrollment traffic; private and ignored"
+    },
+    {
+      "path": "captures/verimark-libfprint-verify-new-right-little.pcap",
+      "size": 178485,
+      "sha256": "b67923b9bd01bc91a67d994036bf008bd91af6d73ed165f06d34ab297a1f3bf5",
+      "provenance": "approved native libfprint verification selecting the newly enrolled right-little-finger template; match succeeded with two stored prints",
+      "redistribution": "raw capture containing encrypted biometric verification traffic; private and ignored"
+    }
+  ]
+}

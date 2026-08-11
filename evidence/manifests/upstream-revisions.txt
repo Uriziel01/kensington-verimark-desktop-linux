@@ -1,0 +1,6 @@
+# Research clones used by FINDINGS.md. These are not vendored dependencies.
+Popax21/synaTudor 31dfdb06107fd1c35c9f9ceae72617e98eccc43a
+vojtapl/synaTudorMiS 5452637c1f67fb35b859571ffd5b594f9225d08f
+francescomcrtl/synaptics-00da-linux feca20d8cd0fc65876aaba00bb364fcdc577b572
+Fadhil-Sabar/advan-workplus-ft9338-linux d5a6ca13dfee8793a2f387405fedeaad03684f33
+microsoft/Windows-Driver-Frameworks b6191d9543441329154da32f7ab9bdd97228dd3c
