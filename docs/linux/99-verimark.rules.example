@@ -1,0 +1,3 @@
+# Draft only. Do not install during the topology-probe step.
+# A packaged libfprint driver should use its generated device-access rules.
+SUBSYSTEM=="usb", ATTR{idVendor}=="047d", ATTR{idProduct}=="00f2", TAG+="uaccess"
