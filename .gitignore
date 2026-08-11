@@ -1,0 +1,33 @@
+# Proprietary supplied Windows package. Keep it in the private evidence store.
+VeriMarkDriver/
+
+# Raw USB captures and sensitive device material.
+captures/
+private/
+*.pcap
+*.pcapng
+*.pcap.gz
+pairing.bin
+pairing.json
+pairing.pending
+libfprint-persistent.bin
+enrollment.json
+*.pem
+*.key
+*.p12
+
+# Local research clones are provenance inputs, not vendored source.
+upstream/
+worktrees/
+
+# Generated reports and build/test output.
+evidence/manifests/generated/
+prototype/.build/
+.pnotes/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.log
+*.tar
+*.tar.gz
+*.tgz

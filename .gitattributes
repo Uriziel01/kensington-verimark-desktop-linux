@@ -1,0 +1,2 @@
+# Generated mail patches preserve upstream whitespace exactly.
+patches/*.patch -whitespace
