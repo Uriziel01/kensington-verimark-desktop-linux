@@ -18,43 +18,63 @@ packages=(
   openssl-devel
 )
 
-if ! command -v distrobox >/dev/null 2>&1; then
-  echo "distrobox is required for the reproducible Bazzite build." >&2
-  exit 1
+backend=${VERIMARK_BUILD_BACKEND:-}
+if [[ -z ${backend} ]]; then
+  if command -v distrobox >/dev/null 2>&1; then
+    backend=distrobox
+  elif command -v docker >/dev/null 2>&1; then
+    backend=docker
+  else
+    echo "distrobox (Bazzite/Fedora) or docker (Ubuntu) is required." >&2
+    exit 1
+  fi
 fi
 "${project_root}/tools/prepare_verimark_source.sh"
 
-if ! distrobox list --no-color 2>/dev/null |
-     awk -F '|' 'NR > 1 {gsub(/^[ \t]+|[ \t]+$/, "", $2); print $2}' |
-     grep -Fxq "${container_name}"; then
-  distrobox create --yes --name "${container_name}" \
-    --image "${VERIMARK_BUILD_IMAGE}" \
-    --additional-packages "${packages[*]}"
-fi
+case ${backend} in
+  distrobox)
+    if ! distrobox list --no-color 2>/dev/null |
+         awk -F '|' 'NR > 1 {gsub(/^[ \t]+|[ \t]+$/, "", $2); print $2}' |
+         grep -Fxq "${container_name}"; then
+      distrobox create --yes --name "${container_name}" \
+        --image "${VERIMARK_BUILD_IMAGE}" \
+        --additional-packages "${packages[*]}"
+    fi
+    # Keep this idempotent so an older existing build container is also repaired.
+    distrobox enter "${container_name}" -- sudo dnf install -y "${packages[@]}"
+    build_env() { distrobox enter "${container_name}" -- "$@"; }
+    ;;
+  docker)
+    docker build -t "${VERIMARK_DOCKER_BUILD_IMAGE}" \
+      "${project_root}/packaging/ubuntu"
+    # Git worktrees record absolute paths, so mount the project at the same path.
+    build_env()
+    {
+      docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
+        -v "${project_root}:${project_root}" -w "${project_root}" \
+        "${VERIMARK_DOCKER_BUILD_IMAGE}" "$@"
+    }
+    ;;
+  *)
+    echo "Unknown VERIMARK_BUILD_BACKEND: ${backend}" >&2
+    exit 1
+    ;;
+esac
 
-# Keep this idempotent so an older existing build container is also repaired.
-distrobox enter "${container_name}" -- sudo dnf install -y "${packages[@]}"
-
+reconfigure=()
 if [[ -f ${build_dir}/build.ninja ]]; then
-  distrobox enter "${container_name}" -- meson setup --reconfigure \
-    "${build_dir}" "${source_dir}" \
-    -Ddrivers=synatlsmoc \
-    -Dgtk-examples=false \
-    -Ddoc=false \
-    -Dintrospection=false \
-    -Dinstalled-tests=false
-else
-  distrobox enter "${container_name}" -- meson setup \
-    "${build_dir}" "${source_dir}" \
-    -Ddrivers=synatlsmoc \
-    -Dgtk-examples=false \
-    -Ddoc=false \
-    -Dintrospection=false \
-    -Dinstalled-tests=false
+  reconfigure=(--reconfigure)
 fi
+build_env meson setup "${reconfigure[@]}" \
+  "${build_dir}" "${source_dir}" \
+  -Ddrivers=synatlsmoc \
+  -Dgtk-examples=false \
+  -Ddoc=false \
+  -Dintrospection=false \
+  -Dinstalled-tests=false
 
-distrobox enter "${container_name}" -- ninja -C "${build_dir}"
-distrobox enter "${container_name}" -- meson test -C "${build_dir}" \
+build_env ninja -C "${build_dir}"
+build_env meson test -C "${build_dir}" \
   synatlsmoc-kensington --print-errorlogs
 
 library="${build_dir}/libfprint/libfprint-2.so.2.0.0"

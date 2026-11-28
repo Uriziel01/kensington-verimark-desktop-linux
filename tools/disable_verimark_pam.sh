@@ -7,6 +7,18 @@ if [[ ${EUID} -ne 0 ]]; then
 fi
 
 backup_dir=/var/lib/verimark-pam-backup
+if [[ -f ${backup_dir}/pam-auth-update ]]; then
+  pam-auth-update --disable fprintd
+  if grep -q 'pam_fprintd\.so' /etc/pam.d/common-auth; then
+    echo "pam_fprintd is still in common-auth; restoring the backup." >&2
+    cp -a "${backup_dir}/common-auth" /etc/pam.d/common-auth
+  fi
+  mv "${backup_dir}" "${backup_dir}.restored-$(date +%Y%m%d-%H%M%S)"
+  echo "Fingerprint PAM authentication disabled."
+  echo "The fprintd driver and enrollments were unchanged."
+  exit 0
+fi
+
 if [[ ! -f ${backup_dir}/authselect-current ||
       ! -f ${backup_dir}/sudo ||
       ! -f ${backup_dir}/kscreensaver ]]; then

@@ -178,6 +178,24 @@ sudo true
 Test the enrolled finger, then run it again and use the password fallback.
 Finally lock the desktop and verify both unlock methods before rebooting.
 
+## Ubuntu 26.04
+
+The same steps work on Ubuntu 26.04 with these differences:
+
+- The build needs only Git and Docker. Without distrobox,
+  `tools/build_verimark_libfprint.sh` builds `packaging/ubuntu/Dockerfile`
+  and compiles inside it as your own user. Set
+  `VERIMARK_BUILD_BACKEND=docker` to force this on a machine that also has
+  distrobox.
+- The resulting library is compatible with Ubuntu's fprintd 1.94.5 and is
+  installed beside, not over, the packaged `libfprint-2-2`, so apt upgrades do
+  not conflict with it.
+- When restoring the private backup, skip `restorecon`; Ubuntu has no SELinux.
+- `tools/enable_verimark_pam.sh` uses `pam-auth-update --enable fprintd`
+  instead of authselect. It backs up `/etc/pam.d/common-auth`, keeps
+  `pam_unix` as the password fallback, and leaves any `pam_u2f` rules
+  unchanged. `tools/disable_verimark_pam.sh` reverses it.
+
 ## After a Bazzite or fprintd update
 
 The override under `/opt/verimark-libfprint` normally survives an update. If
@@ -214,7 +232,8 @@ These commands leave pairing data and sensor templates in place.
 - If fprintd is stuck, close fingerprint settings, unplug and reconnect the
   reader, and run `sudo systemctl restart fprintd.service`.
 - If PAM setup refuses to run, confirm that `fprintd-list "$USER"` shows an
-  enrollment and that `authselect current -r` includes `with-fingerprint`.
+  enrollment and, on Bazzite, that `authselect current -r` includes
+  `with-fingerprint`.
 - Never troubleshoot by formatting sensor storage, deleting templates, or
   detaching HID interface 0. Browser FIDO2 relies on that interface.
 

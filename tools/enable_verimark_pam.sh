@@ -21,6 +21,37 @@ if ! fprintd-list "${login_user}" >/dev/null; then
   echo "No fprintd enrollment is available for ${login_user}." >&2
   exit 1
 fi
+
+if ! command -v authselect >/dev/null 2>&1 &&
+   command -v pam-auth-update >/dev/null 2>&1; then
+  if [[ ! -f /usr/share/pam-configs/fprintd ]]; then
+    echo "libpam-fprintd is not installed." >&2
+    exit 1
+  fi
+  install -d -o root -g root -m 0700 "${backup_dir}"
+  cp -a /etc/pam.d/common-auth "${backup_dir}/common-auth"
+  touch "${backup_dir}/pam-auth-update"
+  restore_common_auth()
+  {
+    status=$?
+    trap - ERR
+    set +e
+    pam-auth-update --disable fprintd
+    cp -a "${backup_dir}/common-auth" /etc/pam.d/common-auth
+    echo "PAM update failed; the original common-auth was restored." >&2
+    exit "${status}"
+  }
+  trap restore_common_auth ERR
+  pam-auth-update --enable fprintd
+  grep -Eq '^[[:space:]]*auth[[:space:]].*pam_fprintd\.so' /etc/pam.d/common-auth
+  grep -Eq '^[[:space:]]*auth[[:space:]].*pam_unix\.so' /etc/pam.d/common-auth
+  trap - ERR
+  echo "Real fingerprint verification is enabled for PAM (common-auth)."
+  echo "Password authentication remains enabled as fallback."
+  echo "Existing PAM U2F rules were left unchanged."
+  exit 0
+fi
+
 if ! authselect current -r | grep -qw with-fingerprint; then
   echo "The active authselect profile does not enable fingerprint authentication." >&2
   exit 1
